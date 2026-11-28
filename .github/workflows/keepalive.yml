@@ -1,0 +1,33 @@
+name: keep-alive
+
+# 作用：GitHub 规定「公开仓库连续 60 天无提交」会自动停用 schedule 工作流。
+# 本工作流每周向默认分支提交一次时间戳，保持仓库活跃，
+# 让 Auto Save SHSH2 的每周定时任务不会被静默停用。
+
+on:
+  schedule:
+    - cron: '0 4 * * 1' # 每周一 04:00 UTC = 北京时间 12:00，比保存任务早 80 分钟
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: keep-alive
+  cancel-in-progress: false
+
+jobs:
+  commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Update timestamp
+        run: |
+          mkdir -p .github
+          date -u '+%Y-%m-%dT%H:%M:%SZ' > .github/keepalive.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add .github/keepalive.txt
+          git commit -m "chore(keep-alive): $(date -u '+%Y-%m-%d')"
+          git push
