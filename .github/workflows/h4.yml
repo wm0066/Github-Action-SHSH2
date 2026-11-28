@@ -1,0 +1,17 @@
+name: h4
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      args:
+        description: 'Manual Arguments(Will use args here instead of using env. Use `--ecid` instead of `-e` if you get some error. Do not set `-s` and `--save-path`!)
+
+中文测试'
+        required: true
+        default: "-d iPhone6,2 -B n53ap --ecid 6F40A4CD908 -l"
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo hi

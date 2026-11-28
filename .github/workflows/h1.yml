@@ -1,0 +1,10 @@
+name: h1
+permissions: write-all
+on:
+  push:
+    branches: [master]
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo hi

@@ -1,0 +1,9 @@
+name: h5
+on:
+  push:
+    branches: [master]
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo hi
