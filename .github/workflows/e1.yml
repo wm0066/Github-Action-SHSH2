@@ -1,0 +1,11 @@
+name: e1
+env:
+  ECID: 0x001D31D41451003A
+on:
+  push:
+    branches: [master]
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo hi
