@@ -2,18 +2,18 @@ name: Auto Save SHSH2
 permissions: write-all # Allow Release 允许发布 release
 env:
   ## --- required 
-  MODEL: iPhone8,1 # specify device by its model (eg. iPhone8,1)
-  ECID: ab46efcbf71 # must be either DEC or HEX
+  MODEL: iPhone13,4 # iPhone 12 Pro Max
+  ECID: 0x001D31D41451003A # must be either DEC or HEX
   ## --- choosing one of these three below and comment others
   LATEST: true # if set true, FIRMWARE_VERSION and FIRMWARE_BUILD_ID will become invalid
   FIRMWARE_VERSION: 15.7 # specify firmware version
   # FIRMWARE_BUILD_ID: 19H12 # if set this, FIRMWARE_VERSION will become invalid
   ## ---
   NO_BOARDBAND: false # Request tickets without baseband. If set true, BOARDBAND will become invalid
-  BOARDBAND: n71ap # recommend set this for iPhone
+  BOARDBAND: d54pap # recommend set this for iPhone
   ## ---
-  GEN: "0x1111111111111111" # manually specify generator in format 0x%%16llx
-  APNONCE: "" # required for saving blobs for A12/S4 and newer devices with generator
+  GEN: "0xecf9d2cf193e6776" # manually specify generator in format 0x%%16llx
+  APNONCE: "7002d0ee3f27a494fbdf1aae39592e9b3bf4fbb2042d1bd758b708604536096d" # required for saving blobs for A12/S4 and newer devices with generator
   ## --- Enable the following options to use beta firmware
   BETA: false
   ## --- Logging
